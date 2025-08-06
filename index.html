@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Interactive card details form</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 11px;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card-section">
+        <div class="card-back">
+          <img src="./images/bg-card-back.png" alt="back card" />
+          <p class="cvcErr">000</p>
+        </div>
+        <div class="card-front">
+          <img
+            src="./images/bg-card-front.png"
+            alt="front card"
+            class="front-img"
+          />
+
+          <div class="card-info">
+            <img
+              src="./images//card-logo.svg"
+              alt="card-logo"
+              width="50px"
+              height="30px"
+              class="card-logo"
+            />
+            <p class="cardNumber">0000 0000 0000 0000</p>
+            <div class="c-details">
+              <p class="holder">JANE APPLESEED</p>
+              <p><span class="month">00</span>/<span class="year">00</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <form action="" novalidate>
+        <label for="holder-name"> CARDHOLDER NAME</label><br />
+        <input
+          type="text"
+          id="holder-name"
+          placeholder="e.g. Jane Appleseed"
+          name="holder"
+          required
+        /><br />
+        <small class="error holder"></small>
+
+        <label for="card-number"> CARD NUMBER</label><br />
+        <input
+          type="text"
+          id="card-number"
+          placeholder="e.g. 1234 5678 9123 0000"
+          name="cardNumber"
+          required
+        /><br />
+        <small class="error cardNumber"></small>
+
+        <div class="card-details">
+          <div class="exp-date">
+            <label for="secure">EXP. DATE (MM/YY)</label><br />
+            <div class="inputs">
+              <input
+                type="text"
+                id="secure"
+                placeholder="MM"
+                name="month"
+                required
+              />
+              <input
+                type="text"
+                id="secure"
+                placeholder="YY"
+                name="year"
+                required
+              />
+            </div>
+            <small class="error month year"></small>
+          </div>
+          <div class="cvc">
+            <label for="secure">CVC</label><br />
+            <input
+              type="text"
+              id="secure"
+              placeholder="  e.g. 123"
+              name="cvcErr"
+              required
+            /><br />
+            <small class="error cvcErr"></small>
+          </div>
+        </div>
+
+        <button class="confirm-btn" type="submit">Confirm</button>
+      </form>
+
+      <!-- Completed state start -->
+      <!-- <div class="completed-state">
+          <img src="./images/icon-complete.svg" alt="icon-complete" />
+          <p class="thank-you">THANK YOU!</p>
+          <p class="message">We've added your card details</p>
+          <button>Continue</button>
+        </div> -->
+    </main>
+
+    <div class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge" target="_blank"
+        >Frontend Mentor</a
+      >. Coded by <a href="#">Your Name Here</a>.
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
