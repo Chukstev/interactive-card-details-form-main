@@ -3,10 +3,17 @@ const inputs = document.querySelectorAll("input");
 form.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  if (form.checkValidity()) {
+  let formIsValid = true;
+  
+  inputs.forEach((input) => {
+    checkValidation(input);
+    if (input.classList.contains("invalid")) {
+      formIsValid = false;
+    }
+  });
+
+  if (formIsValid) {
     completeStatus();
-  } else {
-    inputs.forEach((input) => checkValidation(input));
   }
 });
 
@@ -50,7 +57,7 @@ const checkValidation = (input) => {
     error.textContent = "Can't be blank";
   } else if (
     input.name === "cardNumber" &&
-    !/[0-9]{4}\s[0-9]{4}\s[0-9]{4}\s[0-9]{4}/.test(input.value)
+    !/^[0-9]{4}\s[0-9]{4}\s[0-9]{4}\s[0-9]{4}$/.test(input.value)
   ) {
     error.textContent = "Wrong format, numbers only";
   } else if (input.name === "cvcErr" && !/^[0-9]{3}$/.test(input.value)) {

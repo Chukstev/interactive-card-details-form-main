@@ -72,7 +72,7 @@
           id="card-number"
           placeholder="e.g. 1234 5678 9123 0000"
           name="cardNumber"
-          required
+          required pattern="/^[0-9]{4}\s[0-9]{4}\s[0-9]{4}\s[0-9]{4}$/"
         /><br />
         <small class="error cardNumber"></small>
 
@@ -85,14 +85,14 @@
                 id="secure"
                 placeholder="MM"
                 name="month"
-                required
+                required pattern="/^[0-9]{2}$/"
               />
               <input
                 type="text"
                 id="secure"
                 placeholder="YY"
                 name="year"
-                required
+                required pattern="/^[0-9]{2}$/" 
               />
             </div>
             <small class="error month year"></small>
@@ -104,7 +104,7 @@
               id="secure"
               placeholder="  e.g. 123"
               name="cvcErr"
-              required
+              required pattern="/^[0-9]{3}$/"
             /><br />
             <small class="error cvcErr"></small>
           </div>
